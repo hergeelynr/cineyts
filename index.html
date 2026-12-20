@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>CineYTS — Discover Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">▶</span><span>Cine<span>YTS</span></span></div>
+      <div class="side-label">LIBRARY</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="discover"><span>⌂</span> Discover</button>
+        <button class="nav-item" data-view="movies"><span>▤</span> Movies</button>
+        <button class="nav-item" data-view="favorites"><span>♡</span> Favorites</button>
+        <button class="nav-item" data-view="watchlist"><span>▣</span> Watchlist</button>
+        <button class="nav-item" data-view="downloads"><span>↓</span> Downloads <i id="downloadCount">0</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>Your movie universe.</strong><small>Discover something worth watching.</small></div>
+        <button class="nav-item" id="settingsBtn"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search movies, genres, or years..." autocomplete="off"><kbd>⌘ K</kbd></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Movie database</span><button class="avatar" title="Profile">C</button></div>
+      </header>
+
+      <section id="discoverView" class="view active-view">
+        <section class="hero" id="hero">
+          <div class="hero-backdrop"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT FAVORITE FILM</div>
+            <h1>Stories worth<br><em>staying in for.</em></h1>
+            <p>Explore a world of cinema. Find your next favorite, save it for later, and keep your collection close.</p>
+            <div class="hero-actions"><button class="primary-btn" id="exploreBtn">Explore movies <span>→</span></button><button class="ghost-btn" id="surpriseBtn">✦ Surprise me</button></div>
+          </div>
+          <div class="hero-foot"><span>CURATED FOR YOUR EVENING</span><span>01 <b>/</b> DISCOVER</span></div>
+        </section>
+        <section class="section-block">
+          <div class="section-head"><div><div class="section-kicker">HANDPICKED FOR YOU</div><h2>Trending now <span class="flame">✦</span></h2></div><button class="text-btn" data-goto="movies">View all <span>→</span></button></div>
+          <div class="movie-grid" id="trendingGrid"><div class="loading"><span class="spinner"></span>Finding something good...</div></div>
+        </section>
+        <section class="section-block lower-block">
+          <div class="section-head"><div><div class="section-kicker">EXPLORE THE CATALOG</div><h2>Recently added</h2></div></div>
+          <div class="movie-grid compact-grid" id="recentGrid"></div>
+        </section>
+      </section>
+
+      <section id="moviesView" class="view">
+        <div class="page-heading"><div class="section-kicker">THE COLLECTION</div><h1>Explore movies</h1><p>Find a film for every mood.</p></div>
+        <div class="filter-row">
+          <select id="genreFilter"><option value="">All genres</option></select>
+          <select id="yearFilter"><option value="">Any year</option></select>
+          <select id="sortFilter"><option value="year">Latest first</option><option value="rating">Highest rated</option><option value="title">Title A–Z</option></select>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="movie-grid" id="allMoviesGrid"><div class="loading"><span class="spinner"></span>Loading catalog...</div></div>
+        <div class="pagination"><button class="ghost-btn" id="prevPage">← Previous</button><span id="pageLabel">Page 1</span><button class="ghost-btn" id="nextPage">Next →</button></div>
+      </section>
+
+      <section id="favoritesView" class="view">
+        <div class="page-heading"><div class="section-kicker">YOUR PERSONAL COLLECTION</div><h1>Favorites</h1><p>Films you want to keep close.</p></div>
+        <div class="movie-grid" id="favoritesGrid"></div>
+      </section>
+      <section id="watchlistView" class="view">
+        <div class="page-heading"><div class="section-kicker">SAVE FOR A QUIETER NIGHT</div><h1>Watchlist</h1><p>Your next movie night starts here.</p></div>
+        <div class="movie-grid" id="watchlistGrid"></div>
+      </section>
+      <section id="downloadsView" class="view">
+        <div class="page-heading"><div class="section-kicker">YOUR ACTIVITY</div><h1>Download activity</h1><p>Recently opened torrent links and download options.</p></div>
+        <div class="download-list" id="downloadList"></div>
+        <p class="legal-note">CineYTS does not host or store movie files. Torrent links open in a compatible torrent client. Only download or share content you have the legal right to access.</p>
+      </section>
+      <footer class="footer"><span>© 2026 CineYTS</span><span>Made for movie lovers <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-hero" id="modalHero"></div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modalMeta"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalSummary"></p>
+        <div class="modal-actions"><button class="primary-btn" id="modalFavorite">♡ Add to favorites</button><button class="ghost-btn" id="modalWatchlist">＋ Watchlist</button></div>
+        <div class="torrent-section"><div class="section-kicker">AVAILABLE OPTIONS</div><div id="torrentOptions"></div><small class="legal-note">Use these links only for movies and files you are authorized to download. A compatible torrent application may be required.</small></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/movies.js"></script>
+  <script src="js/downloads.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
